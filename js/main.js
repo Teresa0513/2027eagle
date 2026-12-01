@@ -26,8 +26,11 @@
 
     // 2. Day Filter Tabs
     function filterDay(day, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const selected = b === btn;
+        b.classList.toggle("active", selected);
+        b.setAttribute("aria-pressed", String(selected));
+      });
 
       document.querySelectorAll(".day-section").forEach(sec => {
         if (day === "all" || sec.dataset.day === day) {

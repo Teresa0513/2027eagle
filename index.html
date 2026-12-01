@@ -120,10 +120,9 @@
 <p>點擊下方按鈕切換單日行程，點選照片可放大欣賞實景風光</p>
 </div>
 <div class="day-tabs">
-<button class="tab-btn active" onclick="filterDay('all', this)">全部三天行程</button>
-<button class="tab-btn" onclick="filterDay('day-1', this)">Day 1 (1/23 六) 萬巒・屏東・恆春</button>
-<button class="tab-btn" onclick="filterDay('day-2', this)">Day 2 (1/24 日) 牡丹原鄉一日遊</button>
-<button class="tab-btn" onclick="filterDay('day-3', this)">Day 3 (1/25 一) 大鵬灣・返程</button>
+<button aria-pressed="true" class="tab-btn active" onclick="filterDay('day-1', this)" type="button">第1天｜1/23（六）萬巒・屏東・恆春</button>
+<button aria-pressed="false" class="tab-btn" onclick="filterDay('day-2', this)" type="button">第2天｜1/24（日）牡丹原鄉一日遊</button>
+<button aria-pressed="false" class="tab-btn" onclick="filterDay('day-3', this)" type="button">第3天｜1/25（一）大鵬灣・返程</button>
 </div>
 <!-- DAY 1 -->
 <div class="day-section day-1" data-day="day-1">
@@ -225,7 +224,7 @@
 </div>
 </div>
 <!-- DAY 2 -->
-<div class="day-section day-2" data-day="day-2">
+<div class="day-section day-2 hidden" data-day="day-2">
 <div class="day-banner">
 <div class="day-title-wrap">
 <div class="day-badge">
@@ -323,7 +322,7 @@
 </div>
 </div>
 <!-- DAY 3 -->
-<div class="day-section day-3" data-day="day-3">
+<div class="day-section day-3 hidden" data-day="day-3">
 <div class="day-banner">
 <div class="day-title-wrap">
 <div class="day-badge">
@@ -608,7 +607,7 @@
 
 
 <script defer src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
-<script defer src="js/main.js"></script>
+<script defer src="js/main.js?v=20261201-day-tabs"></script>
 <script defer src="js/map.js"></script>
 <script defer src="js/premium.js"></script>
 <nav class="mobile-dock" aria-label="快速導覽"><a href="#route-map"><span>⌖</span>地圖</a><a href="#itinerary"><span>☷</span>行程</a><a href="#stay"><span>⌂</span>住宿</a><a href="#prep"><span>✓</span>準備</a></nav>
