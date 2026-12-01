@@ -1711,7 +1711,7 @@ html body .scroll-reveal.from-right.is-visible {
 @media(max-width:650px){#trip-route-map .maplibregl-ctrl-attrib{font-size:8px}}
 /* Phase 2: accessible controls and responsive dock */
 :root { --reader-scale: 1; }
-html { scroll-padding-top: 90px; }
+html { font-size: calc(100% * var(--reader-scale)); scroll-padding-top: 90px; }
 body { font-size: calc(20px * var(--reader-scale)); line-height: 1.75; padding-bottom: env(safe-area-inset-bottom, 0px); }
 p { font-size: calc(20px * var(--reader-scale)); line-height: 1.75; }
 p[style*="font-size"] { font-size: calc(18px * var(--reader-scale)) !important; }
