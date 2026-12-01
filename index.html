@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>屏東深度三日遊｜山海之間・原鄉自然與美食之旅</title>
+  
+  <!-- Google Fonts: 優雅襯線體 + 現代黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              50: '#FCFBF8',
+              100: '#F6F2EA',
+              200: '#EAE2D3',
+              300: '#D8CBB6',
+            },
+            forest: {
+              700: '#274C43',
+              800: '#1D3932',
+              900: '#132621',
+            },
+            ocean: {
+              600: '#2E667A',
+              700: '#224E5E',
+            },
+            terracotta: {
+              500: '#C8724B',
+              600: '#B05D38',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FCFBF8;
+      color: #2C2A29;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .glass-nav {
+      background: rgba(252, 251, 248, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .photo-zoom {
+      cursor: zoom-in;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F6F2EA; }
+    ::-webkit-scrollbar-thumb { background: #C8BFA8; border-radius: 3px; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .fade-up { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ocean-600 selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <nav class="glass-nav fixed top-0 inset-x-0 z-40 border-b border-sand-200/80 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500"></span>
+        <span class="serif-title font-bold text-forest-900 tracking-wider text-base sm:text-lg">PINGTUNG 2027</span>
+      </a>
+      <div class="flex items-center gap-1 sm:gap-4 text-xs sm:text-sm font-medium text-forest-800">
+        <a href="#overview" class="px-2.5 py-1.5 rounded-full hover:bg-sand-200/60 transition">總覽</a>
+        <a href="#itinerary" class="px-2.5 py-1.5 rounded-full hover:bg-sand-200/60 transition">行程</a>
+        <a href="#stay" class="px-2.5 py-1.5 rounded-full hover:bg-sand-200/60 transition">宿・食</a>
+        <a href="#checklist" class="px-2.5 py-1.5 rounded-full hover:bg-sand-200/60 transition">行前清單</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 主視覺區塊 -->
+  <header id="top" class="relative pt-28 pb-24 sm:pt-40 sm:pb-32 overflow-hidden bg-forest-900 text-sand-50">
+    <img 
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/%E9%B5%9D%E9%91%BE%E9%BC%BB%E7%87%88%E5%A1%94-1.jpg?width=1400" 
+      alt="屏東恆春半島海岸與鵝鑾鼻燈塔"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-105"
+      onerror="this.style.display='none'"
+    >
+    <div class="absolute inset-0 bg-gradient-to-b from-forest-900/75 via-forest-900/60 to-forest-900/95"></div>
+
+    <div class="relative max-w-4xl mx-auto px-6 text-center z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sand-100/30 bg-black/25 backdrop-blur-md text-xs sm:text-sm tracking-[0.15em] uppercase mb-8">
+        <i data-lucide="calendar" class="w-3.5 h-3.5 text-terracotta-500"></i>
+        <span>2027.01.23 (六) — 01.25 (一)</span>
+      </div>
+
+      <p class="text-sand-100 text-sm sm:text-base tracking-[0.25em] mb-3 font-light drop-shadow">
+        山海之間 ・ 遇見最美的台灣
+      </p>
+
+      <h1 class="serif-title text-4xl sm:text-6xl font-black tracking-wide leading-tight mb-6 drop-shadow-md">
+        屏東深度三日遊
+      </h1>
+
+      <p class="text-lg sm:text-xl text-sand-100/95 font-light tracking-wider max-w-xl mx-auto mb-10 drop-shadow">
+        海味、原鄉自然與美食之旅
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#itinerary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium tracking-wider transition shadow-lg shadow-black/30">
+          <span>探索三日行程</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <button onclick="window.print()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-sand-100/40 bg-black/20 hover:bg-white/15 backdrop-blur-sm text-sand-50 font-medium tracking-wider transition no-print">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>列印 / 存成 PDF</span>
+        </button>
+      </div>
+
+      <p class="mt-12 text-xs sm:text-sm text-sand-100/80 italic font-display tracking-widest">
+        “ 慢下來，就是最美的旅行。 ”
+      </p>
+    </div>
+  </header>
+
+  <!-- 旅程重點摘要卡片 -->
+  <section id="overview" class="max-w-5xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white rounded-2xl shadow-xl shadow-forest-900/10 border border-sand-200 p-6 sm:p-8">
+      <div class="flex items-start gap-4 pb-4 md:pb-0 md:border-r border-sand-200/80 md:pr-4">
+        <div class="w-11 h-11 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 text-forest-800">
+          <i data-lucide="car" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-xs text-stone-400 tracking-wider uppercase mb-1">集合與交通</p>
+          <h3 class="font-bold text-forest-900 text-base">09:00 雲林集合出發</h3>
+          <p class="text-sm text-stone-600 mt-1">09:30 雲林高鐵站接台北夥伴後南下萬巒</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 pb-4 md:pb-0 md:border-r border-sand-200/80 md:px-4">
+        <div class="w-11 h-11 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 text-ocean-700">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-xs text-stone-400 tracking-wider uppercase mb-1">下榻民宿（連住兩晚）</p>
+          <h3 class="font-bold text-forest-900 text-base">崛澤物語 GEGER TOWN</h3>
+          <p class="text-sm text-stone-600 mt-1">恆春沉浸式包棟民宿 ★ 4.9 顆星</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-4 md:pl-4">
+        <div class="w-11 h-11 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 text-terracotta-600">
+          <i data-lucide="utensils" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-xs text-stone-400 tracking-wider uppercase mb-1">精選美饌</p>
+          <h3 class="font-bold text-forest-900 text-base">海味・原民・客家菜</h3>
+          <p class="text-sm text-stone-600 mt-1">萬巒豬腳、照利海鮮、排灣風味餐、包棟烤肉、東港佳珍</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行程主體區 -->
+  <main id="itinerary" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="text-center mb-10 fade-up">
+      <span class="text-xs tracking-[0.25em] text-terracotta-600 uppercase font-semibold">Itinerary</span>
+      <h2 class="serif-title text-3xl sm:text-4xl font-bold text-forest-900 mt-2">三日慢旅圖文誌</h2>
+      <p class="text-xs text-stone-400 mt-2 no-print">點擊任一張照片可放大瀏覽</p>
+    </div>
+
+    <!-- 日期切換篩選按鈕 -->
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 no-print fade-up">
+      <button onclick="filterDay('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition bg-forest-800 text-white shadow-sm">
+        全部三天
+      </button>
+      <button onclick="filterDay('day1')" data-filter="day1" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-sand-100 text-forest-800 hover:bg-sand-200">
+        Day 1 · 1/23 (六)
+      </button>
+      <button onclick="filterDay('day2')" data-filter="day2" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-sand-100 text-forest-800 hover:bg-sand-200">
+        Day 2 · 1/24 (日)
+      </button>
+      <button onclick="filterDay('day3')" data-filter="day3" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-sand-100 text-forest-800 hover:bg-sand-200">
+        Day 3 · 1/25 (一)
+      </button>
+    </div>
+
+    <!-- ================= DAY 1 ================= -->
+    <section id="day1" class="day-section mb-16 fade-up">
+      <div class="rounded-2xl bg-gradient-to-r from-terracotta-600 to-terracotta-500 text-white p-6 sm:p-8 mb-8 shadow-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider">DAY 01</span>
+          <span class="text-sm bg-white/20 px-3 py-1 rounded-full">2027/01/23 (六)</span>
+        </div>
+        <h3 class="serif-title text-2xl sm:text-3xl font-bold mb-2">萬巒美食 ・ 屏東 ・ 恆春</h3>
+        <p class="text-white/90 text-sm sm:text-base font-light">開啟南國慢旅，品嚐經典客家豬腳與城市綠意，夜宿恆春品味新鮮海味。</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-sand-300 space-y-6">
+        
+        <!-- 09:00 雲林集合出發 -->
+        <div class="relative bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-terracotta-500 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-terracotta-600 bg-terracotta-500/10 px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 09:00
+            </span>
+            <a href="https://www.google.com/maps/search/?api=1&query=高鐵雲林站" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 雲林高鐵站
+            </a>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900">雲林集合出發</h4>
+          <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">09:30 於雲林高鐵站接台北同事會合後，正式啟程前往屏東萬巒鄉。</p>
+        </div>
+
+        <!-- 11:40 海鴻豬腳享用午餐 -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-terracotta-500 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-100 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_(4434285909).jpg?width=800" 
+              alt="萬巒豬腳美食"
+              loading="lazy"
+              onclick="openLightbox(this.src, '萬巒海鴻豬腳')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">萬巒豬腳</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-terracotta-600 bg-terracotta-500/10 px-3 py-1 rounded-full">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 11:40 - 13:00
+                </span>
+                <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">午餐</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=萬巒海鴻飯店" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">海鴻豬腳享用午餐</h4>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">造訪著名的萬巒豬腳街，品嚐香 Q 入味的招牌萬巒豬腳與道地客家特色料理。</p>
+          </div>
+        </div>
+
+        <!-- 13:10 萬巒彩繪吊橋（已換上指定網址） -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-terracotta-500 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-100 relative">
+            <img 
+              id="img-bridge"
+              src="https://i0.wp.com/img.jatraveling.tw/2019/04/1555433482-33bd0225508b4f42b05e0174ecd3e82d.jpg?w=1200&quality=100&ssl=1" 
+              data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/%E7%96%8F%E6%BF%AC%E5%BE%8C%E7%9A%84%E6%9D%B1%E6%B8%AF%E6%BA%AA%E4%B8%AD%E6%B8%B8(%E5%B4%81%E9%A0%82%E8%88%87%E8%90%AC%E4%B8%B9%E4%BA%A4%E7%95%8C%E6%AE%B5).jpg?width=800"
+              referrerpolicy="no-referrer"
+              alt="萬巒彩繪吊橋"
+              loading="lazy"
+              onclick="openLightbox(this.src, '萬巒彩繪吊橋')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentElement.style.display='none';}"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">萬巒彩繪吊橋</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-terracotta-600 bg-terracotta-500/10 px-3 py-1 rounded-full">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 13:10 - 14:00
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=萬巒彩繪吊橋" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">萬巒彩繪吊橋</h4>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">飯後悠閒散步景點。欣賞東港溪畔的吊橋風光，並與橋上的特色 3D 彩繪互動拍照。</p>
+          </div>
+        </div>
+
+        <!-- 14:30 屏東縣民公園（支援同資料夾 heito-1909.jpg 或網頁一鍵選圖） -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-terracotta-500 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-100 relative">
+            <img 
+              id="img-park"
+              src="heito-1909.jpg" 
+              data-fallback="https://images.ctee.com.tw/newsphoto/2021-04-16/1024/20210416700218.jpg?width=800"
+              alt="屏東縣民公園 屏東縣民公園"
+              loading="lazy"
+              onclick="openLightbox(this.src, '屏東縣民公園（屏東縣民公園）')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.parentElement.style.display='none';}"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">屏東縣民公園</span>
+            <label onclick="event.stopPropagation()" title="選取您本機的屏東縣民公園照片" class="no-print cursor-pointer absolute bottom-2 right-2 text-[10px] bg-white/90 hover:bg-white text-forest-900 font-medium px-2 py-0.5 rounded shadow flex items-center gap-1 transition">
+              
+            </label>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-terracotta-600 bg-terracotta-500/10 px-3 py-1 rounded-full">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 14:30 - 15:10
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=屏東縣民公園" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">屏東縣民公園</h4>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">順路造訪由舊紙漿廠遺構改造的殺蛇溪畔工業文化景觀，感受屏東榮獲多項國際設計大獎的城市綠意。</p>
+          </div>
+        </div>
+
+        <!-- 17:00 辦理入住 -->
+        <div class="group relative bg-sand-100/70 rounded-2xl overflow-hidden border border-sand-300 shadow-sm flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-ocean-600 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-200 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/%E5%A2%BE%E4%B8%81%E5%BA%AD%E5%9C%92%E6%B0%91%E5%AE%BFKending%20Garden%20Inn%20-%20panoramio.jpg?width=800" 
+              alt="恆春半島庭園民宿意象"
+              loading="lazy"
+              onclick="openLightbox(this.src, '恆春包棟民宿（崛澤物語 GEGER TOWN 旅宿意象）')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">恆春旅宿意象</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-ocean-700 bg-ocean-600/10 px-3 py-1 rounded-full">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 17:00
+                </span>
+                <span class="text-xs font-medium bg-ocean-700 text-white px-2.5 py-0.5 rounded-full">Check-in</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=恆春+崛澤物語+GEGER+TOWN" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">辦理入住：崛澤物語 - 沉浸式包棟民宿 GEGER TOWN</h4>
+            <div class="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 mt-1">
+              <span>★★★★★ 4.9 顆星好評</span>
+            </div>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">入住恆春鎮上的質感包棟民宿，卸下行李稍作休息，享受專屬聚會空間。</p>
+          </div>
+        </div>
+
+        <!-- 晚餐：照利庭園海鮮餐廳 -->
+        <div class="group relative bg-forest-900 text-sand-50 rounded-2xl overflow-hidden shadow-md flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-forest-800 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Sea%20food%20platter.jpg?width=800" 
+              alt="新鮮海味料理"
+              loading="lazy"
+              onclick="openLightbox(this.src, '照利庭園海鮮餐廳（海鮮饗宴）')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/60 text-amber-200 px-2 py-0.5 rounded backdrop-blur-sm">海鮮料理</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">
+                <i data-lucide="utensils" class="w-3.5 h-3.5"></i> Day 1 晚餐
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=恆春照利庭園海鮮餐廳" target="_blank" class="inline-flex items-center gap-1 text-xs text-sand-200 hover:text-white hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold">照利庭園海鮮餐廳</h4>
+            <p class="text-sand-200/90 text-sm mt-1.5 leading-relaxed">品嚐恆春在地新鮮海味，以豐盛的海鮮料理為第一天畫下完美句點。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DAY 2 ================= -->
+    <section id="day2" class="day-section mb-16 fade-up">
+      <div class="rounded-2xl bg-gradient-to-r from-forest-800 to-forest-700 text-white p-6 sm:p-8 mb-8 shadow-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider">DAY 02</span>
+          <span class="text-sm bg-white/20 px-3 py-1 rounded-full">2027/01/24 (日)</span>
+        </div>
+        <h3 class="serif-title text-2xl sm:text-3xl font-bold mb-2">牡丹鄉原鄉自然深度一日遊</h3>
+        <p class="text-white/90 text-sm sm:text-base font-light">走進山林秘境，感受排灣文化與濕地生態的純粹。</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-sand-300 space-y-6">
+        
+        <div class="relative bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-700 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-700 bg-forest-700/10 px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 08:30
+            </span>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900">民宿早餐後出發</h4>
+          <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">悠閒享用早餐後驅車前往牡丹鄉，遠離都市塵囂，感受山林原鄉的寧靜與純樸氛圍。</p>
+        </div>
+
+        <!-- 09:30 牡丹水庫 -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-700 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-100 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Mudan%20Reservoir.jpg?width=800" 
+              alt="屏東牡丹水庫大壩"
+              loading="lazy"
+              onclick="openLightbox(this.src, '牡丹水庫')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">牡丹水庫</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-700 bg-forest-700/10 px-3 py-1 rounded-full">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 09:30 - 11:30
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=屏東牡丹水庫" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">牡丹水庫</h4>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">走訪壯觀的水庫大壩，俯瞰群山環抱的青山綠水與壯麗山谷景致。</p>
+          </div>
+        </div>
+
+        <!-- 12:00 原住民風味午餐 -->
+        <div class="relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-700 ring-4 ring-sand-50"></span>
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-700 bg-forest-700/10 px-3 py-1 rounded-full">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 12:00 - 13:30
+                </span>
+                <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">午餐</span>
+              </div>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">原住民風味午餐</h4>
+            <p class="text-stone-600 text-sm mt-1.5 mb-4 leading-relaxed">品嚐在地排灣族的部落風味餐，體驗石板烤肉、祈納福、奇拿富（Cinavu）等傳統原民美食。</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="group relative h-36 sm:h-44 rounded-xl overflow-hidden bg-sand-100">
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/%E6%8E%92%E7%81%A3%E6%97%8F%E9%A3%B2%E9%A3%9F_%E5%8C%97%E8%91%89%E9%83%A8%E8%90%BD%E7%9F%B3%E6%9D%BF%E7%83%A4%E8%82%89-02.jpg?width=800" 
+                  alt="排灣族石板烤肉"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '排灣族傳統石板烤肉')"
+                  class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.parentElement.style.display='none'"
+                >
+                <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 text-white px-2.5 py-0.5 rounded-full backdrop-blur-sm">石板烤肉</span>
+              </div>
+              <div class="group relative h-36 sm:h-44 rounded-xl overflow-hidden bg-sand-100">
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/%E5%8F%B0%E7%81%A3%E9%9C%A7%E5%8F%B0%E5%82%B3%E7%B5%B1%E9%A3%9F%E7%89%A9-%E5%90%89%E6%8B%BF%E5%AF%8C(cinabu).jpg?width=600" 
+                  alt="傳統美食奇拿富 Cinavu"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '傳統美食：奇拿富 / 吉拿富 (Cinavu)')"
+                  class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.parentElement.style.display='none'"
+                >
+                <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 text-white px-2.5 py-0.5 rounded-full backdrop-blur-sm">奇拿富 Cinavu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14:00 東源水上草原與哭泣湖 -->
+        <div class="relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-700 ring-4 ring-sand-50"></span>
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-700 bg-forest-700/10 px-3 py-1 rounded-full">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 14:00 - 16:30
+              </span>
+              <a href="https://www.google.com/maps/search/?api=1&query=東源水上草原+哭泣湖" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">東源水上草原與哭泣湖</h4>
+            <p class="text-stone-600 text-sm mt-1.5 mb-4 leading-relaxed">造訪東源森林遊樂區，漫步於遼闊的桃花心木森林與如履水床般的特殊沼澤濕地，體驗豐富且獨特的原鄉生態。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="group relative h-40 sm:h-48 rounded-xl overflow-hidden bg-sand-100">
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Dongyuan%20Wetland2.jpg?width=900" 
+                  alt="東源濕地水上草原"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '東源水上草原（東源國家重要濕地）')"
+                  class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.parentElement.style.display='none'"
+                >
+                <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 text-white px-2.5 py-0.5 rounded-full backdrop-blur-sm">東源濕地草原</span>
+              </div>
+              <div class="group relative h-40 sm:h-48 rounded-xl overflow-hidden bg-sand-100">
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/%E5%93%AD%E6%B3%A3%E6%B9%96%E9%87%8E%E8%96%91%E8%8A%B1%E6%B5%B7%2020080714%20-%20panoramio.jpg?width=800" 
+                  alt="哭泣湖生態景觀"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '哭泣湖湖畔景緻')"
+                  class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.parentElement.style.display='none'"
+                >
+                <span class="absolute bottom-2 left-2 text-[11px] bg-black/60 text-white px-2.5 py-0.5 rounded-full backdrop-blur-sm">哭泣湖畔</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-700 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-700 bg-forest-700/10 px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 17:30
+            </span>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900">返回民宿休息</h4>
+          <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">結束一日牡丹秘境探索，回到恆春「崛澤物語」民宿梳洗放鬆。</p>
+        </div>
+
+        <!-- Day 2 晚餐：民宿烤肉 -->
+        <div class="group relative bg-forest-900 text-sand-50 rounded-2xl overflow-hidden shadow-md flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-forest-800 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Meat%20cooking%20on%20a%20grill.jpg?width=800" 
+              alt="民宿戶外烤肉"
+              loading="lazy"
+              onclick="openLightbox(this.src, '民宿戶外烤肉派對')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/60 text-amber-200 px-2 py-0.5 rounded backdrop-blur-sm">戶外 BBQ</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Day 2 晚餐
+              </span>
+            </div>
+            <h4 class="text-lg font-bold">民宿戶外烤肉派對</h4>
+            <p class="text-sand-200/90 text-sm mt-1.5 leading-relaxed">在包棟民宿享受輕鬆愉快的戶外 BBQ 時光，品嚐新鮮食材、微醺暢聊，增進旅伴情誼。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DAY 3 ================= -->
+    <section id="day3" class="day-section fade-up">
+      <div class="rounded-2xl bg-gradient-to-r from-ocean-700 to-ocean-600 text-white p-6 sm:p-8 mb-8 shadow-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider">DAY 03</span>
+          <span class="text-sm bg-white/20 px-3 py-1 rounded-full">2027/01/25 (一)</span>
+        </div>
+        <h3 class="serif-title text-2xl sm:text-3xl font-bold mb-2">大鵬灣東港海味 ・ 返程</h3>
+        <p class="text-white/90 text-sm sm:text-base font-light">把滿滿的回憶帶回家。</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-sand-300 space-y-6">
+
+        <div class="relative bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-ocean-600 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-ocean-700 bg-ocean-600/10 px-3 py-1 rounded-full">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i> 上午
+            </span>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900">辦理退房 ・ 前往東港</h4>
+          <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">享用早餐後整理行囊，辦理退房手續，告別恆春北上前往漁港風情濃厚的屏東東港。</p>
+        </div>
+
+        <!-- 12:00 佳珍海產餐廳 -->
+        <div class="group relative bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-ocean-600 ring-4 ring-sand-50"></span>
+          <div class="sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand-100 relative">
+            <img 
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Ruvettus%20pretiosus%20sashimi.jpg?width=800" 
+              alt="東港鮮美海產與生魚片"
+              loading="lazy"
+              onclick="openLightbox(this.src, '東港佳珍海產餐廳（東港鮮魚料理）')"
+              class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.parentElement.style.display='none'"
+            >
+            <span class="absolute bottom-2 left-2 text-[10px] bg-black/55 text-white px-2 py-0.5 rounded backdrop-blur-sm">東港海味</span>
+          </div>
+          <div class="p-5 sm:p-6 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-ocean-700 bg-ocean-600/10 px-3 py-1 rounded-full">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 12:00 - 13:00
+                </span>
+                <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">午餐</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=東港佳珍海產餐廳" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+              </a>
+            </div>
+            <h4 class="text-lg font-bold text-forest-900">佳珍海產餐廳</h4>
+            <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">在東港知名老字號海產餐廳，大啖鮮美當季魚獲與海味料理。</p>
+          </div>
+        </div>
+
+        <!-- 13:20 大鵬灣休閒體驗 -->
+        <div class="relative bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm hover:shadow-md transition">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-ocean-600 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-ocean-700 bg-ocean-600/10 px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 13:20 - 15:30
+            </span>
+            <a href="https://www.google.com/maps/search/?api=1&query=大鵬灣國家風景區" target="_blank" class="inline-flex items-center gap-1 text-xs text-ocean-700 hover:underline no-print">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google 地圖
+            </a>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900 mb-3">大鵬灣休閒體驗（二選一）</h4>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="group rounded-xl overflow-hidden bg-sand-50 border border-sand-200 flex flex-col">
+              <div class="h-40 overflow-hidden bg-sand-200 relative">
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Go-kart%20on%20a%20race%20track%20(Unsplash).jpg?width=700" 
+                  alt="大鵬灣卡丁車體驗"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '方案 A：刺激卡丁車體驗')"
+                  class="photo-zoom w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="this.parentElement.style.display='none'"
+                >
+                <span class="absolute top-2 left-2 text-[11px] font-bold bg-terracotta-500 text-white px-2.5 py-0.5 rounded-full">方案 A</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center gap-2 font-bold text-forest-900 text-sm mb-1">
+                  <i data-lucide="gauge" class="w-4 h-4 text-terracotta-500"></i>
+                  <span>刺激卡丁車體驗</span>
+                </div>
+                <p class="text-xs text-stone-600">享受奔馳賽道的快感與競速樂趣。</p>
+              </div>
+            </div>
+
+            <div class="group rounded-xl overflow-hidden bg-sand-50 border border-sand-200 flex flex-col">
+              <div class="h-40 grid grid-cols-2 gap-0.5 bg-sand-200 relative overflow-hidden">
+                <img 
+                  src="https://upload.wikimedia.org/wikipedia/commons/c/cf/VR%E5%BD%B1%E7%89%87%E6%94%9D%E8%A3%BD%E6%A1%88%E7%85%A7%E7%89%87%E3%80%8A%E5%8D%B0%E8%B1%A1%E3%80%8B%E5%B1%8F%E6%9D%B1_%E9%B5%AC%E7%81%A3%E8%B7%A8%E6%B5%B7%E5%A4%A7%E6%A9%8B01_%28cropped%29.jpg" 
+                  alt="大鵬灣遊湖與鵬灣跨海大橋"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '大鵬灣遊湖風光（鵬灣跨海大橋）')"
+                  class="photo-zoom w-full h-full object-cover hover:scale-105 transition duration-500"
+                  onerror="this.style.display='none'"
+                >
+                <img 
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Grilled%20oysters.jpg?width=700" 
+                  alt="現烤鮮蚵體驗"
+                  loading="lazy"
+                  onclick="openLightbox(this.src, '大鵬灣烤蚵體驗')"
+                  class="photo-zoom w-full h-full object-cover hover:scale-105 transition duration-500"
+                  onerror="this.style.display='none'"
+                >
+                <span class="absolute top-2 left-2 text-[11px] font-bold bg-ocean-700 text-white px-2.5 py-0.5 rounded-full">方案 B</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center gap-2 font-bold text-forest-900 text-sm mb-1">
+                  <i data-lucide="ship" class="w-4 h-4 text-ocean-600"></i>
+                  <span>遊湖導覽 ＋ 烤蚵體驗</span>
+                </div>
+                <p class="text-xs text-stone-600">乘船飽覽潟湖風光，現烤鮮甜肥美東港蚵仔。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative bg-sand-100 rounded-2xl p-5 sm:p-6 border border-sand-300">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-forest-900 ring-4 ring-sand-50"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest-900 bg-white px-3 py-1 rounded-full">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 16:00
+            </span>
+          </div>
+          <h4 class="text-lg font-bold text-forest-900">返程雲林</h4>
+          <p class="text-stone-600 text-sm mt-1.5 leading-relaxed">結束愉快的屏東三日深度之旅，滿載美好回憶與伴手禮平安返回雲林。</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 住宿與美食亮點區 -->
+  <section id="stay" class="bg-sand-100 py-16 sm:py-20 border-y border-sand-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 fade-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-xs tracking-[0.25em] text-ocean-700 uppercase font-semibold">Accommodation</span>
+          <h2 class="serif-title text-3xl font-bold text-forest-900 mt-2 mb-4">下榻恆春包棟美宿</h2>
+          <p class="text-stone-600 text-sm leading-relaxed mb-6">
+            兩晚連住恆春鎮上評價高達 <strong>4.9 顆星</strong> 的「崛澤物語 GEGER TOWN 沉浸式包棟民宿」，省去每天打包換飯店的奔波。第二天晚上更可直接於民宿庭院舉辦戶外烤肉派對，盡情享受不被打擾的團體聚會時光。
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=恆春+崛澤物語+GEGER+TOWN" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white text-sm font-medium transition no-print">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            <span>查看民宿位置與評價</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-sand-200 shadow-sm">
+          <h3 class="font-bold text-forest-900 text-lg mb-4 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-terracotta-500"></i>
+            <span>本趟旅行美食清單一覽</span>
+          </h3>
+          <div class="divide-y divide-sand-200 text-sm">
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-medium text-forest-900">Day 1 午餐｜萬巒海鴻豬腳</span>
+              <span class="text-stone-500 text-xs sm:text-sm">萬巒豬腳、客家料理</span>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-medium text-forest-900">Day 1 晚餐｜照利庭園海鮮餐廳</span>
+              <span class="text-stone-500 text-xs sm:text-sm">恆春在地現撈海味</span>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-medium text-forest-900">Day 2 午餐｜排灣族部落風味餐</span>
+              <span class="text-stone-500 text-xs sm:text-sm">石板烤肉、奇拿富</span>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-medium text-forest-900">Day 2 晚餐｜民宿戶外烤肉</span>
+              <span class="text-stone-500 text-xs sm:text-sm">包棟庭園 BBQ 歡聚</span>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-medium text-forest-900">Day 3 午餐｜東港佳珍海產餐廳</span>
+              <span class="text-stone-500 text-xs sm:text-sm">東港老字號鮮海產</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 貼心行前小叮嚀 & 互動打勾清單 -->
+  <section id="checklist" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 fade-up">
+    <div class="text-center mb-10">
+      <span class="text-xs tracking-[0.25em] text-terracotta-600 uppercase font-semibold">Preparation</span>
+      <h2 class="serif-title text-2xl sm:text-3xl font-bold text-forest-900 mt-2">一月南國行前備忘清單</h2>
+      <p class="text-stone-500 text-sm mt-2">一月的屏東白天溫暖舒適，但恆春落山風與牡丹山區早晚微涼（可點擊項目打勾記錄）</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="checklist-container"></div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-forest-900 text-sand-200 py-12 text-center">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="font-display text-2xl text-white tracking-wider mb-2">Pingtung Deep Dive Tour</p>
+      <p class="text-xs sm:text-sm text-sand-200/70 tracking-widest mb-4">2027.01.23 — 01.25 ｜ 屏東深度三日遊</p>
+      <p class="text-[11px] text-sand-200/40 mb-6">部分實景照片來源：Wikimedia Commons (CC BY-SA / Public Domain)</p>
+      <div class="w-12 h-px bg-sand-200/20 mx-auto mb-6"></div>
+      <p class="text-xs text-sand-200/60">慢下來，就是最美的旅行。祝大家旅途愉快、平安順心！</p>
+    </div>
+  </footer>
+
+  <!-- 照片放大燈箱 Modal -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="self-end mb-3 text-white/80 hover:text-white flex items-center gap-1 text-sm bg-white/10 px-3 py-1.5 rounded-full">
+        <i data-lucide="x" class="w-4 h-4"></i> 關閉
+      </button>
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[78vh] w-auto rounded-xl shadow-2xl object-contain">
+      <p id="lightbox-caption" class="mt-4 text-sand-100 text-sm sm:text-base font-medium tracking-wider"></p>
+    </div>
+  </div>
+
+  <!-- 互動腳本 -->
+  <script>
+    lucide.createIcons();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function filterDay(day) {
+      const sections = document.querySelectorAll('.day-section');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === day) {
+          btn.classList.remove('bg-sand-100', 'text-forest-800', 'hover:bg-sand-200');
+          btn.classList.add('bg-forest-800', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-forest-800', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-sand-100', 'text-forest-800', 'hover:bg-sand-200');
+        }
+      });
+
+      sections.forEach(sec => {
+        if (day === 'all' || sec.id === day) {
+          sec.style.display = 'block';
+          setTimeout(() => sec.classList.add('visible'), 50);
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+
+    function changeCardPhoto(imgId, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const imgEl = document.getElementById(imgId);
+        if (imgEl) {
+          imgEl.src = dataUrl;
+          imgEl.parentElement.style.display = '';
+        }
+        try {
+          localStorage.setItem('custom_photo_' + imgId, dataUrl);
+        } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    }
+
+    ['img-park'].forEach(id => {
+      const saved = localStorage.getItem('custom_photo_' + id);
+      const el = document.getElementById(id);
+      if (saved && el) el.src = saved;
+    });
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    const checklistItems = [
+      { id: 'c1', text: '防風薄外套（應對恆春落山風與山區早晚溫差）' },
+      { id: 'c2', text: '好走防滑的步鞋或涼鞋（水上草原、吊橋與公園步行）' },
+      { id: 'c3', text: '墨鏡、防曬乳、遮陽帽（南台灣冬日陽光依然充足）' },
+      { id: 'c4', text: '個人盥洗備品與換洗衣物（響應旅宿減塑環保）' },
+      { id: 'c5', text: '行動電源與充電線（拍美照與導航必備）' },
+      { id: 'c6', text: '防蚊液與個人常備藥品（牡丹鄉自然生態區建議攜帶）' },
+      { id: 'c7', text: '身分證件與健保卡、適量現金' },
+      { id: 'c8', text: '一顆放鬆度假的好心情！' }
+    ];
+
+    const STORAGE_KEY = 'pingtung_2027_checklist';
+    let savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const container = document.getElementById('checklist-container');
+
+    function renderChecklist() {
+      container.innerHTML = checklistItems.map(item => {
+        const isChecked = !!savedState[item.id];
+        return `
+          <label class="flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition select-none ${
+            isChecked 
+              ? 'bg-sand-100/80 border-sand-300 text-stone-400' 
+              : 'bg-white border-sand-200 hover:border-forest-700/40 text-forest-900 shadow-sm'
+          }">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-1 w-4 h-4 accent-forest-800 rounded cursor-pointer shrink-0">
+            <span class="text-sm leading-relaxed ${isChecked ? 'line-through' : ''}">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    window.toggleCheck = function(id) {
+      savedState[id] = !savedState[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      renderChecklist();
+    };
+
+    renderChecklist();
+  </script>
+</body>
+</html>
